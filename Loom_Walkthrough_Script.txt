@@ -1,0 +1,13 @@
+2–3 minute Loom walkthrough (camera on)
+
+Hello, I’m presenting my freight-rate prediction solution.
+
+I started by exploring the labelled development data, which contains 48,000 freight loads from January through October 2025. The target is posted_rate. The data includes route cities, coordinates, distance, equipment, weight and date. I found 300 missing weights, 374 missing market-index values and 292 negative weights. I retained missing weights with a missingness indicator and used absolute weight for the negative values as a clearly documented correction assumption.
+
+For validation, I used a chronological split instead of a random split. I trained on January through September and held out October to simulate predicting a later period. I selected CatBoost because it handles categorical route fields and missing numerical values well. I engineered a route feature, date and calendar features, city-coordinate features and haversine distance.
+
+On the October holdout, the model achieved an MAE of $121.36, RMSE of $648.75, and R-squared of 0.8199. I then refit the model on all 48,000 labelled rows and generated predictions for all 12,000 validation load IDs.
+
+I also predicted the 31 December chart rows. Those rows keep Lexington to Fort Wayne, 360 miles, Dry Van and 32,000 pounds fixed, while the date changes. The scorer validates the prediction file format and the December rows and generates the chart.
+
+Finally, I’ve included the training code, dependencies, model, output CSV files and run instructions so the solution can be reproduced. Thank you.

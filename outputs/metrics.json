@@ -1,0 +1,19 @@
+{
+  "model": "CatBoostRegressor",
+  "iterations": 160,
+  "depth": 8,
+  "learning_rate": 0.05,
+  "random_seed": 42,
+  "categorical_features": [
+    "pickup",
+    "delivery",
+    "equipment",
+    "route"
+  ],
+  "validation_split": "Train Jan-Sep 2025; hold out Oct 2025",
+  "holdout_mae": 121.3624558707045,
+  "holdout_rmse": 648.747458925178,
+  "holdout_r2": 0.8198690534820539,
+  "weight_handling": "absolute value used for negative weights; missingness indicator retained",
+  "city_coordinates": "validation coordinates used where present; otherwise city lookup from training data"
+}
